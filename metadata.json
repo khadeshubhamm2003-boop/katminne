@@ -1,0 +1,8 @@
+{
+  "name": "KatMine Technology Pvt. Ltd.",
+  "description": "Engineering services and consulting in embedded systems, automotive software, hardware design, and HIL/SIL/MIL test and validation. Your Technology Partner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

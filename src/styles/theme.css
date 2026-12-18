@@ -1,0 +1,203 @@
+/* ==========================================================================
+   KatMine Design System — Light & Dark Semantic Theme Tokens
+   Default mode: System (prefers-color-scheme), overridden by .light / .dark
+   ========================================================================== */
+
+:root,
+html.light {
+  --km-bg: #f5f7fb;
+  --km-bg-alt: #e9eff7;
+  --km-bg-subtle: #e9eff7;
+  --km-surface: #ffffff;
+  --km-surface-elevated: #ffffff;
+  --km-surface-muted: #f1f5fa;
+  --km-surface-accent: #070d1c;
+  --km-surface-accent-text: #eaf0ff;
+
+  --km-text: #0b1530;
+  --km-text-secondary: #334155;
+  --km-text-muted: #475569;
+  --km-text-inverse: #ffffff;
+
+  --km-primary: #0a1e4a;
+  --km-primary-hover: #132d68;
+  --km-primary-text: #ffffff;
+
+  --km-accent: #0f766e;
+  --km-accent-hover: #0d9488;
+  --km-accent-soft: rgba(15, 118, 110, 0.1);
+
+  --km-cta: #f59e0b;
+  --km-cta-hover: #d97706;
+  --km-cta-text: #0b1530;
+
+  --km-border: #d3dce9;
+  --km-border-strong: #b8c6db;
+
+  --km-focus: #0369a1;
+  --km-selected-control: #0a1e4a;
+  --km-selected-control-text: #ffffff;
+
+  --km-glass-bg: rgba(255, 255, 255, 0.92);
+  --km-glass-header-bg: rgba(245, 247, 251, 0.88);
+  --km-glass-border: rgba(211, 220, 233, 0.92);
+  --km-glass-blur: blur(12px);
+
+  --km-shadow-sm: 0 1px 2px rgba(11, 21, 48, 0.05);
+  --km-shadow-md: 0 12px 30px -10px rgba(11, 21, 48, 0.08);
+  --km-shadow-lg: 0 24px 48px -14px rgba(11, 21, 48, 0.12);
+
+  --km-grid-line: rgba(11, 21, 48, 0.045);
+
+  --km-status-success-bg: #ecfdf5;
+  --km-status-success-text: #065f46;
+  --km-status-success-border: #a7f3d0;
+  --km-status-error-bg: #fef2f2;
+  --km-status-error-text: #991b1b;
+  --km-status-error-border: #fecaca;
+}
+
+html.dark {
+  --km-bg: #070d1c;
+  --km-bg-alt: #0b1429;
+  --km-bg-subtle: #0b1429;
+  --km-surface: #0f1a33;
+  --km-surface-elevated: #142242;
+  --km-surface-muted: #132040;
+  --km-surface-accent: #0f1a33;
+  --km-surface-accent-text: #eaf0ff;
+
+  --km-text: #eaf0ff;
+  --km-text-secondary: #cbd5e1;
+  --km-text-muted: #a9b6d3;
+  --km-text-inverse: #070d1c;
+
+  --km-primary: #2dd4bf;
+  --km-primary-hover: #5eead4;
+  --km-primary-text: #042f2e;
+
+  --km-accent: #2dd4bf;
+  --km-accent-hover: #5eead4;
+  --km-accent-soft: rgba(45, 212, 191, 0.12);
+
+  --km-cta: #f59e0b;
+  --km-cta-hover: #fbbf24;
+  --km-cta-text: #0b1530;
+
+  --km-border: #1f2e52;
+  --km-border-strong: #2d4170;
+
+  --km-focus: #7dd3fc;
+  --km-selected-control: #22345f;
+  --km-selected-control-text: #eaf0ff;
+
+  --km-glass-bg: rgba(15, 26, 51, 0.86);
+  --km-glass-header-bg: rgba(7, 13, 28, 0.86);
+  --km-glass-border: rgba(31, 46, 82, 0.92);
+  --km-glass-blur: blur(12px);
+
+  --km-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --km-shadow-md: 0 14px 32px -10px rgba(0, 0, 0, 0.45);
+  --km-shadow-lg: 0 26px 56px -14px rgba(0, 0, 0, 0.65);
+
+  --km-grid-line: rgba(234, 240, 255, 0.045);
+
+  --km-status-success-bg: rgba(6, 95, 70, 0.25);
+  --km-status-success-text: #6ee7b7;
+  --km-status-success-border: rgba(16, 185, 129, 0.35);
+  --km-status-error-bg: rgba(127, 29, 29, 0.28);
+  --km-status-error-text: #fca5a5;
+  --km-status-error-border: rgba(239, 68, 68, 0.35);
+}
+
+@layer base {
+  html {
+    font-family: var(--km-font-body);
+    background-color: var(--km-bg);
+    color: var(--km-text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--km-bg);
+    color: var(--km-text);
+    font-size: var(--km-text-body);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--km-font-display);
+    color: var(--km-text);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--km-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Page-Group Shades (Primary, Services, Industries, Company, Resources, Plain) */
+[data-shade='primary'] {
+  --km-shade-glow: rgba(14, 116, 144, 0.14);
+  --km-shade-glow-secondary: rgba(245, 158, 11, 0.08);
+  --km-shade-surface: linear-gradient(145deg, rgba(255, 255, 255, 1) 0%, rgba(241, 246, 252, 0.92) 100%);
+}
+html.dark [data-shade='primary'] {
+  --km-shade-glow: rgba(34, 211, 238, 0.16);
+  --km-shade-glow-secondary: rgba(245, 158, 11, 0.1);
+  --km-shade-surface: linear-gradient(145deg, rgba(15, 26, 51, 0.98) 0%, rgba(12, 22, 48, 0.94) 100%);
+}
+
+[data-shade='services'] {
+  --km-shade-glow: rgba(3, 105, 161, 0.12);
+  --km-shade-glow-secondary: rgba(15, 118, 110, 0.09);
+  --km-shade-surface: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+}
+html.dark [data-shade='services'] {
+  --km-shade-glow: rgba(56, 189, 248, 0.15);
+  --km-shade-glow-secondary: rgba(45, 212, 191, 0.1);
+  --km-shade-surface: linear-gradient(145deg, #0f1f3d 0%, #0b1429 100%);
+}
+
+[data-shade='industries'] {
+  --km-shade-glow: rgba(15, 118, 110, 0.13);
+  --km-shade-glow-secondary: rgba(14, 116, 144, 0.09);
+  --km-shade-surface: linear-gradient(145deg, #ffffff 0%, #eef7f6 100%);
+}
+html.dark [data-shade='industries'] {
+  --km-shade-glow: rgba(45, 212, 191, 0.15);
+  --km-shade-glow-secondary: rgba(34, 211, 238, 0.1);
+  --km-shade-surface: linear-gradient(145deg, #0e2239 0%, #091526 100%);
+}
+
+[data-shade='company'] {
+  --km-shade-glow: rgba(10, 30, 74, 0.09);
+  --km-shade-glow-secondary: rgba(3, 105, 161, 0.07);
+  --km-shade-surface: var(--km-surface);
+}
+html.dark [data-shade='company'] {
+  --km-shade-glow: rgba(99, 102, 241, 0.12);
+  --km-shade-glow-secondary: rgba(34, 211, 238, 0.08);
+  --km-shade-surface: var(--km-surface);
+}
+
+[data-shade='resources'] {
+  --km-shade-glow: rgba(71, 85, 105, 0.09);
+  --km-shade-glow-secondary: rgba(15, 118, 110, 0.06);
+  --km-shade-surface: var(--km-surface);
+}
+html.dark [data-shade='resources'] {
+  --km-shade-glow: rgba(148, 163, 184, 0.11);
+  --km-shade-glow-secondary: rgba(45, 212, 191, 0.07);
+  --km-shade-surface: var(--km-surface);
+}
+
+[data-shade='plain'] {
+  --km-shade-glow: transparent;
+  --km-shade-glow-secondary: transparent;
+  --km-shade-surface: var(--km-surface);
+}

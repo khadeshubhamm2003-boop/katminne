@@ -1,0 +1,43 @@
+/* ==========================================================================
+   KatMine Design System — Responsive Safeguards (860px nav collapse)
+   Supports 360px, 390px, 768px, 1024px, 1280px, 1440px, 1920px viewports
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .km-container {
+    padding-inline: 20px;
+  }
+
+  .km-desktop-nav,
+  .km-desktop-actions {
+    display: none;
+  }
+
+  .km-mobile-trigger {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 861px) {
+  .km-desktop-nav,
+  .km-desktop-actions {
+    display: flex;
+  }
+
+  .km-mobile-trigger,
+  .km-mobile-drawer {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .km-container {
+    padding-inline: 16px;
+  }
+}
+
+.km-scroll-safe {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

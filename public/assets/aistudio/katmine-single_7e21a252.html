@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katmine Technology Pvt. Ltd. — Single-File Edition</title>
+  <style>
+/* Katmine Design System Tokens */
+:root {
+  --color-primary: #0a1e4a;
+  --color-primary-dark: #061433;
+  --color-primary-light: #0e2a66;
+  --color-accent: #00b4d8;
+  --color-accent-bright: #22d3ee;
+  --color-lime: #84cc16;
+  --color-lime-bright: #a3e635;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f6f9;
+  --color-border: #e8ecf2;
+  --color-text: #1e293b;
+  --color-text-muted: #475569;
+
+  --font-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --type-scale-hero: clamp(2.1rem, 4vw, 3.1rem);
+  --type-scale-h2: clamp(1.8rem, 3vw, 2.5rem);
+  --type-scale-body: 1rem;
+
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 12px 32px rgba(10, 30, 74, 0.08);
+  --shadow-banner: 0 20px 50px rgba(6, 20, 51, 0.22);
+}
+
+/* Katmine Base Reset & Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  line-height: 1.6;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--color-surface);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Katmine Reusable Component Styles */
+.btn-primary-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-primary);
+  color: var(--color-accent-bright);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-cyan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-accent-bright);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+}
+
+.card-surface {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-md);
+}
+
+/* Responsive Mobile Hamburger Menu */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+.mobile-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+@media (max-width: 900px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  header nav,
+  .site-header nav {
+    display: none;
+  }
+  header.nav-open nav,
+  .site-header.nav-open nav {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    padding: 16px 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    z-index: 1000;
+  }
+}
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* WCAG AA Contrast Fix for Inline Section Links */
+section.section p a {
+  color: #0369a1;
+}
+
+/* Final WCAG AA Contrast & Link Distinguishability Fixes */
+section.section p a:not(.btn-primary-navy):not(.btn-amber) {
+  color: #0369a1 !important;
+  text-decoration: underline !important;
+}
+a.btn-primary-navy {
+  color: #ffffff !important;
+  background-color: #0f172a !important;
+}
+
+:root {
+  --ink-950: #080e1a;
+  --navy-950: #061433;
+  --navy-900: #0a1e4a;
+  --navy-800: #0e2a66;
+  --teal-500: #14b8a6;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --cyan-500: #00b4d8;
+  --cyan-400: #22d3ee;
+  --gray-50: #f4f6f9;
+  --gray-100: #e8ecf2;
+  --gray-300: #cbd5e1;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --white: #ffffff;
+  --gradient-accent: linear-gradient(90deg, #14b8a6 0%, #00b4d8 50%, #f59e0b 100%);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 12px 32px rgba(8, 14, 26, 0.12);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-family: "Plus Jakarta Sans", "Inter", sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.6; }
+body { overflow-x: hidden; background: var(--white); }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gray-100); }
+.header-accent-bar { height: 3px; width: 100%; background: var(--gradient-accent); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 20px; }
+.brand-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.04em; color: var(--ink-950); }
+.brand-logo img { height: 38px; width: auto; object-fit: contain; }
+.main-nav { display: flex; align-items: center; gap: 24px; }
+.nav-link { font-size: 0.94rem; font-weight: 600; color: var(--ink-950); transition: var(--transition); }
+.nav-link:hover { color: var(--teal-500); }
+
+.btn-amber { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--amber-500); color: var(--ink-950); font-weight: 700; font-size: 0.92rem; padding: 11px 22px; border-radius: var(--radius-sm); transition: var(--transition); }
+.btn-amber:hover { background: var(--amber-600); color: var(--white); transform: translateY(-1px); }
+.btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid var(--ink-950); color: var(--ink-950); font-weight: 700; font-size: 0.92rem; padding: 10px 22px; border-radius: var(--radius-sm); transition: var(--transition); }
+.btn-outline:hover { background: var(--ink-950); color: var(--white); }
+.btn-outline-light { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid var(--white); color: var(--white); font-weight: 700; font-size: 0.92rem; padding: 10px 22px; border-radius: var(--radius-sm); transition: var(--transition); }
+.btn-outline-light:hover { background: var(--white); color: var(--ink-950); }
+
+/* Split Hero */
+.split-hero { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 60%, #ecfeff 100%); padding: 72px 0; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.teal-badge { display: inline-block; background: rgba(20, 184, 166, 0.12); color: #0f766e; border: 1px solid rgba(20, 184, 166, 0.35); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; padding: 6px 14px; border-radius: var(--radius-pill); margin-bottom: 18px; }
+.hero-h1 { font-size: clamp(2.1rem, 3.8vw, 3.2rem); font-weight: 800; color: var(--ink-950); line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.02em; }
+.hero-sub { font-size: 1.06rem; color: var(--gray-600); margin-bottom: 28px; max-width: 580px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* CAN-FD Telemetry HUD */
+.hud-card { background: var(--ink-950); color: var(--white); border-radius: var(--radius-lg); padding: 24px; border: 1px solid rgba(20, 184, 166, 0.35); box-shadow: var(--shadow-card); }
+.hud-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 16px; font-size: 0.8rem; color: var(--teal-500); }
+.hud-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+.hud-metric { background: rgba(255,255,255,0.04); padding: 12px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.06); }
+.hud-metric span { display: block; font-size: 0.75rem; color: var(--gray-300); }
+.hud-metric strong { font-size: 1.25rem; color: var(--cyan-400); }
+.hud-log { background: #040812; padding: 12px; border-radius: var(--radius-sm); font-size: 0.78rem; color: #a7f3d0; line-height: 1.5; }
+.hud-note { font-size: 0.72rem; color: var(--gray-300); margin-top: 10px; opacity: 0.8; }
+
+/* Credibility Strip */
+.cred-strip { background: var(--ink-950); color: var(--white); padding: 36px 0; }
+.cred-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.cred-item { display: flex; align-items: flex-start; gap: 14px; }
+.cred-icon { width: 36px; height: 36px; color: var(--teal-500); flex-shrink: 0; }
+.cred-val { font-size: 1.65rem; font-weight: 800; color: var(--white); line-height: 1.2; }
+.cred-lbl { font-size: 0.86rem; color: var(--gray-300); }
+
+/* Sections */
+.section { padding: 76px 0; }
+.section-heading { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; color: var(--ink-950); margin-bottom: 14px; }
+.section-lead { font-size: 1.04rem; color: var(--gray-600); max-width: 720px; margin-bottom: 36px; }
+
+/* Core Solutions Grid (4 Uniform Deep Ink Cards) */
+.solutions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.solution-card { background: var(--ink-950); color: var(--white); border-radius: var(--radius-lg); padding: 28px 24px; border: 1px solid rgba(20, 184, 166, 0.2); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: var(--transition); }
+.solution-card:hover { transform: translateY(-4px); border-color: var(--teal-500); }
+.solution-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+.solution-card p { font-size: 0.92rem; color: var(--gray-300); }
+
+/* Industry Tabs */
+.tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.tab-btn { padding: 10px 20px; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.92rem; background: var(--gray-100); color: var(--ink-950); transition: var(--transition); }
+.tab-btn.active { background: var(--ink-950); color: var(--teal-500); }
+.tab-panel { display: none; background: var(--gray-50); border-radius: var(--radius-lg); padding: 36px; border: 1px solid var(--gray-100); }
+.tab-panel.active { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+
+/* Delivery Models */
+.delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 36px; }
+.delivery-card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); }
+.delivery-card h3 { font-size: 1.25rem; color: var(--ink-950); margin-bottom: 10px; }
+.delivery-card p { color: var(--gray-600); font-size: 0.95rem; }
+
+/* Process & Leadership */
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 40px; }
+.process-step { background: var(--gray-50); padding: 22px; border-radius: var(--radius-md); border-left: 3px solid var(--teal-500); }
+.process-step strong { display: block; font-size: 1.05rem; color: var(--ink-950); margin-bottom: 6px; }
+.leadership-card { background: var(--ink-950); color: var(--white); border-radius: var(--radius-lg); padding: 32px; display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 28px; align-items: center; }
+
+/* Bottom CTA & Footer */
+.cta-banner { background: linear-gradient(135deg, var(--navy-900) 0%, var(--ink-950) 100%); color: var(--white); padding: 64px 0; text-align: center; }
+.cta-banner h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 24px; }
+.site-footer { background: var(--ink-950); color: var(--gray-300); padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.2fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-col h4 { color: var(--teal-500); margin-bottom: 14px; font-size: 0.95rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
+.footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 0.84rem; }
+
+@media (max-width: 960px) {
+  .main-nav { display: none; }
+  .hero-grid, .cred-grid, .solutions-grid, .tab-panel.active, .delivery-grid, .process-grid, .leadership-card, .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* Internal Pages Navigation Dropdowns & Grids */
+.nav-item { position: relative; }
+.nav-trigger { display: flex; align-items: center; gap: 6px; font-size: 0.94rem; font-weight: 600; color: var(--ink-950); padding: 8px 4px; transition: var(--transition); }
+.nav-trigger:hover { color: var(--teal-500); }
+.nav-dropdown { position: absolute; top: 100%; left: 0; min-width: 220px; background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 10px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: var(--transition); z-index: 50; }
+.nav-item:hover .nav-dropdown, .nav-item.open .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown a { display: block; padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--gray-800); transition: var(--transition); }
+.nav-dropdown a:hover { background: var(--gray-50); color: var(--ink-950); }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+
+.industry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.industry-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 280px; padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; color: var(--white); background: linear-gradient(160deg, var(--navy-900) 0%, var(--ink-950) 100%); transition: var(--transition); }
+.industry-card:hover { transform: translateY(-4px); }
+.industry-card h3, .industry-card h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+.industry-card p { color: var(--gray-300); font-size: 0.95rem; margin-bottom: 20px; }
+
+.split-2col { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; }
+.contact-form { background: var(--white); padding: 36px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); border: 1px solid var(--gray-100); }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 0.88rem; font-weight: 600; color: var(--ink-950); }
+.form-field input, .form-field textarea { padding: 11px 14px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem; outline: none; }
+.form-checkbox { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--gray-600); margin-bottom: 18px; }
+.form-status { margin-top: 14px; font-size: 0.92rem; font-weight: 600; color: #15803d; display: none; }
+.form-status.visible { display: block; }
+
+@media (max-width: 960px) {
+  .split-2col, .form-grid { grid-template-columns: 1fr; }
+}
+
+/* Enterprise Content Boxes & List Polish (LTTS / KPIT / Tata Proportions) */
+.hero-section { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 70%); border-bottom: 1px solid var(--gray-100); }
+.section:nth-of-type(even) { background: var(--gray-50); }
+.section .container > ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+.section .container > ul li { background: var(--white); border: 1px solid var(--gray-100); border-left: 3px solid var(--teal-500); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: 0 4px 14px rgba(8, 14, 26, 0.04); color: var(--gray-800); font-size: 0.96rem; }
+.section .container > p { color: var(--gray-600); font-size: 1.02rem; max-width: 820px; line-height: 1.7; }
+
+/* Top-5 Enterprise Design Polish (LTTS, KPIT, Tata Elxsi, Bosch, Continental) */
+.solution-card, .delivery-card, .card-surface, .industry-card {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+}
+.solution-card:hover, .delivery-card:hover, .card-surface:hover, .industry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(8, 14, 26, 0.14);
+}
+.tab-panel img { transition: transform 0.35s ease; }
+.tab-panel img:hover { transform: scale(1.02); }
+
+/* Fix Card Text Overflow & Button Alignment */
+.card-surface {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.card-surface .btn-primary-navy {
+  margin-top: auto;
+  width: 100%;
+  text-align: center;
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" onclick="showSinglePage('index.html');return false;"><span>KATMINE</span></a>
+      <div class="header-actions"><a href="mailto:info@katmine.com" class="btn-primary-navy">info@katmine.com</a></div>
+    </div>
+    <div class="header-accent-bar"></div>
+    <div class="container" style="padding:10px 24px;display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('index.html')">Home</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/about.html')">About Us</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/company.html')">Company</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/team.html')">Team</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/career.html')">Careers</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/contact.html')">Contact Us</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/services.html')">Services</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/service-product-development.html')">Product Development & Embedded Engineering</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/service-software-services.html')">Software Services & Embedded Platforms</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/service-testing.html')">Testing Services and Solutions (V&V)</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/service-consulting.html')">Engineering Consulting</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/industries.html')">Industries</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/industry-automotive.html')">Automotive</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/industry-aerospace.html')">Aerospace</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/industry-agriculture.html')">Agriculture</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/industry-medical.html')">Medical</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/delivery-models.html')">Delivery Models</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/talent.html')">Talent & Technical Staffing</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/privacy.html')">Privacy Policy</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/terms.html')">Terms of Service</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/404.html')">404 Not Found</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/styleguide.html')">Styleguide</button> <button type="button" class="btn-cyan" style="padding:6px 12px;font-size:0.8rem;" onclick="showSinglePage('pages/sitemap.html')">HTML Sitemap</button></div>
+  </header>
+  <main id="top">
+<div class="single-page-view" data-page="index.html">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Katmine Technology Pvt. Ltd. — Your Technology Partner.</h1><p class="section-lead">Your Technology Partner. Together we can build safe and quality products.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What We Do</h2><div class="industry-grid"><article class="industry-card navy-solid"><div><h3>Product Development</h3><p>End-to-end embedded systems, hardware design, and product engineering.</p></div><a class="btn-cyan" href="pages/service-product-development.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Software Services</h3><p>Application development, embedded software, and enterprise IT solutions.</p></div><a class="btn-cyan" href="pages/service-software-services.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Testing Services and Solutions</h3><p>System testing, test automation, and product validation.</p></div><a class="btn-cyan" href="pages/service-testing.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Consulting</h3><p>Technical consulting, architecture review, and quality engineering.</p></div><a class="btn-cyan" href="pages/service-consulting.html">Explore</a></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Delivery Models</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Industries We Serve</h2><div class="industry-grid"><article class="industry-card photo-card"><div><h3>Automotive</h3><p>Embedded software, telematics, infotainment, and automotive lighting systems.</p></div><a class="btn-cyan" href="pages/industry-automotive.html">Explore</a></article><article class="industry-card photo-card"><div><h3>Aerospace</h3><p>High-reliability systems engineering, verification, and quality assurance.</p></div><a class="btn-cyan" href="pages/industry-aerospace.html">Explore</a></article><article class="industry-card photo-card"><div><h3>Agriculture</h3><p>Connected machinery controls, embedded electronics, and field automation.</p></div><a class="btn-cyan" href="pages/industry-agriculture.html">Explore</a></article><article class="industry-card photo-card"><div><h3>Medical</h3><p>Safe, quality-focused software and embedded engineering for medical systems.</p></div><a class="btn-cyan" href="pages/industry-medical.html">Explore</a></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Why KatMine</h2><ul><li>Passionate people</li><li>High quality standards</li><li>Project ownership</li><li>Shortest TAT</li><li>Delivery on budget and on time</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">About Snapshot</h2><p>KatMine provides engineering services and consulting in embedded systems, test and validation, application development, and IT solutions, delivered through staff augmentation, offshore development support, and automation.</p><p>CIN: U72200PN2022PTC208931 | Incorporated: 25 February 2022, ROC Pune</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="pages/contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/about.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">About KatMine Technology Pvt. Ltd.</h1><p class="section-lead">KatMine provides engineering services and consulting in embedded systems, test and validation, application development, and IT solutions, delivered through staff augmentation, offshore development support, and automation.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Vision &amp; Mission</h2><p><strong>Vision:</strong> To be a leading, competitive technology partner with a quality focus, and a preferred employer.</p><p><strong>Mission:</strong> To help organizations build safe, high-quality products.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Values</h2><ul><li>Independence</li><li>Empowerment</li><li>Accountability</li><li>Talent First</li><li>Ethics & Integrity</li><li>Agile & Lean</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Why KatMine</h2><ul><li>Passionate people</li><li>High quality standards</li><li>Project ownership</li><li>Shortest TAT</li><li>Delivery on budget and on time</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Delivery Models</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/company.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Company Profile &amp; Governance</h1><p class="section-lead">Incorporated 25 February 2022, ROC Pune | CIN: U72200PN2022PTC208931</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Registry Facts</h2><p>Legal Name: Katmine Technology Pvt. Ltd.</p><p>CIN: U72200PN2022PTC208931</p><p>Status: Active, private limited</p><p>Capital: Authorised ₹5 lakh, paid-up ₹1 lakh</p><p>Directors: Suhas Shamrao Katkar (DIN 09521183), Harshad Dilip Jagtap (DIN 09521184)</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Offices</h2><p>Pune: Pawar Heights, Office No 7, CTS No 791, Bhandarkar Road, Shivajinagar, Pune 411004, India</p><p>Bangalore: #37, 3rd Main, JC Industrial Estate, Yelchenahalli, Kanakpura Road, Bengaluru 560062, India</p><p>Registered: SN. 44/4/2, Aswad Park, Flat No. 2, Datta Nagar, Ambegaon BK., Pune, Maharashtra 411046</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/team.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Our Leadership Team</h1><p class="section-lead">Leadership team driving engineering excellence at KatMine.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Leadership</h2><div class="industry-grid"><article class="card-surface"><h2>Suhas Katkar</h2><h3>Founder & Director</h3><p>26 years of experience, including Bosch, Visteon, Varroc and KPIT. Leads software quality, embedded development, system testing and test automation. B.E. Instrumentation & Controls + MBA.</p></article><article class="card-surface"><h2>Dr. Pallavi Katkar</h2><h3>Director</h3><p>14+ years in academia, IT solutions, and research & innovation. Published in IEEE and Scopus; Best Research Paper award (wireless sensor networks). PhD in Computer Science, Shivaji University.</p></article><article class="card-surface"><h2>Harshad Jagtap</h2><h3>Accounts Director</h3><p>12+ years in finance and CRM. Manages accounts, budget planning, and organizational goal setting and tracking. MBA in Finance.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Culture &amp; Values</h2><ul><li>Independence</li><li>Empowerment</li><li>Accountability</li><li>Talent First</li><li>Ethics & Integrity</li><li>Agile & Lean</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/career.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Careers at KatMine</h1><p class="section-lead">Open engineering roles in Pune. Apply online or email info@katmine.com.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Open Roles (Pune)</h2><div class="industry-grid"><article class="card-surface"><div><h2>Embedded Linux</h2><h3>Pune &bull; 4–6 yrs &bull; 1 opening(s)</h3><p>Kernel & device drivers, BSP customization, board bring-up, bootloaders (U-Boot/UEFI), Yocto/Buildroot</p></div><button type="button" class="btn-primary-navy" onclick="selectCareerRole('Embedded Linux')">Apply Now</button></article><article class="card-surface"><div><h2>Embedded C</h2><h3>Pune &bull; 4–9 yrs &bull; 2 opening(s)</h3><p>Strong embedded C, real-time systems, ARM Cortex/Renesas/NXP/Infineon/TI/Microchip MCUs, CAN/LIN/SPI/UART/I2C</p></div><button type="button" class="btn-primary-navy" onclick="selectCareerRole('Embedded C')">Apply Now</button></article><article class="card-surface"><div><h2>Hardware Design Engineer</h2><h3>Pune &bull; 3–8 yrs &bull; 2 opening(s)</h3><p>Altium Designer, LTSpice, LED drivers, DC-DC converters, automotive lighting/telematics/infotainment</p></div><button type="button" class="btn-primary-navy" onclick="selectCareerRole('Hardware Design Engineer')">Apply Now</button></article><article class="card-surface"><div><h2>HMI Design Engineer</h2><h3>Pune &bull; 4–6 yrs &bull; 1 opening(s)</h3><p>4–6 yrs HMI design, Qt/QML or similar, automotive IVI/cluster knowledge</p></div><button type="button" class="btn-primary-navy" onclick="selectCareerRole('HMI Design Engineer')">Apply Now</button></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Apply Online (DPDP Act 2023)</h2><form id="career-apply-form" class="contact-form" onsubmit="return submitCareerForm(event)"><div class="form-grid"><div class="form-field"><label>Full Name *</label><input type="text" required /></div><div class="form-field"><label>Email *</label><input type="email" required /></div><div class="form-field"><label>Phone *</label><input type="tel" required /></div><div class="form-field"><label>Current Location *</label><input type="text" required /></div><div class="form-field"><label>Total Experience (Years) *</label><input type="text" required /></div><div class="form-field"><label>Notice Period *</label><input type="text" required /></div><div class="form-field"><label>Role *</label><select id="career-role-select" required><option>Embedded Linux</option><option>Embedded C</option><option>Hardware Design Engineer</option><option>HMI Design Engineer</option></select></div><div class="form-field"><label>LinkedIn / Portfolio URL</label><input type="url" /></div><div class="form-field full"><label>Resume (PDF/DOC/DOCX, max 5 MB) *</label><input id="career-resume-file" type="file" accept=".pdf,.doc,.docx" required /></div></div><label class="form-checkbox"><input type="checkbox" required /><span>I consent to Katmine Technology Pvt. Ltd. processing my application under the DPDP Act 2023 (12-month retention; erasure via info@katmine.com).</span></label><button type="submit" class="btn-amber">Submit Application</button><div id="career-status" class="form-status" style="display:none;margin-top:12px;"></div></form><script>function selectCareerRole(r){var s=document.getElementById("career-role-select");if(s)s.value=r;document.getElementById("career-apply-form").scrollIntoView({behavior:"smooth"});}function submitCareerForm(e){e.preventDefault();var f=document.getElementById("career-resume-file").files[0];var st=document.getElementById("career-status");if(f&&f.size>5*1024*1024){st.style.color="#dc2626";st.textContent="File exceeds 5 MB limit.";st.style.display="block";return false;}st.style.color="#15803d";st.textContent="Application received! Our team will review and contact you via info@katmine.com.";st.style.display="block";e.target.reset();return false;}</script></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Culture</h2><ul><li>Independence</li><li>Empowerment</li><li>Accountability</li><li>Talent First</li><li>Ethics & Integrity</li><li>Agile & Lean</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/contact.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Let's talk about your project.</h1><p class="section-lead">Let's talk about your project. Reach KatMine at +91 8793065521 or info@katmine.com.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What Happens After You Contact Us</h2><ul><li><strong>We read it:</strong> An engineer reviews your message and requirements.</li><li><strong>We reply:</strong> You get questions or a call to clarify scope.</li><li><strong>We propose:</strong> A clear plan with timeline, team and engagement model.</li><li><strong>We start:</strong> Once you approve, we kick off with a defined first milestone.</li></ul></div></section>
+
+    <section class="section contact-section">
+      <div class="container">
+        <div class="split-2col">
+          <div>
+            <h2>Offices &amp; Direct Contact</h2>
+            <p><strong>Phone:</strong> +91 8793065521</p>
+            <p><strong>Email:</strong> info@katmine.com</p>
+            <p><strong>Pune Office:</strong> Pawar Heights, Office No 7, CTS No 791, Bhandarkar Road, Shivajinagar, Pune 411004, India</p>
+            <p><strong>Bangalore Office:</strong> #37, 3rd Main, JC Industrial Estate, Yelchenahalli, Kanakpura Road, Bengaluru 560062, India</p>
+            <p><strong>Registered Office:</strong> SN. 44/4/2, Aswad Park, Flat No. 2, Datta Nagar, Ambegaon BK., Pune, Maharashtra 411046</p>
+          </div>
+          <form id="katmine-contact-form" class="contact-form">
+            <div class="form-grid">
+              <div class="form-field"><label for="name">Name *</label><input id="name" type="text" required /></div>
+              <div class="form-field"><label for="email">Email *</label><input id="email" type="email" required /></div>
+              <div class="form-field"><label for="phone">Phone *</label><input id="phone" type="tel" required /></div>
+              <div class="form-field full"><label for="message">How can I help? *</label><textarea id="message" rows="4" required></textarea></div>
+            </div>
+            <label class="form-checkbox"><input type="checkbox" required /><span>I consent to Katmine Technology Pvt. Ltd. processing my inquiry under the <a href="privacy.html">Privacy Policy (DPDP Act 2023)</a>.</span></label>
+            <button type="submit" class="btn-primary-navy">Submit</button>
+            <div id="form-status" class="form-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+</div>
+<div class="single-page-view" data-page="pages/services.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Engineering services, from first schematic to final test.</h1><p class="section-lead">Engineering services, from first schematic to final test.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Our Four Core Services</h2><div class="industry-grid"><article class="industry-card navy-solid"><div><h3>Product Development</h3><p>End-to-end embedded systems, hardware design, and product engineering.</p></div><a class="btn-cyan" href="service-product-development.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Software Services</h3><p>Application development, embedded software, and enterprise IT solutions.</p></div><a class="btn-cyan" href="service-software-services.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Testing Services and Solutions</h3><p>System testing, test automation, and product validation.</p></div><a class="btn-cyan" href="service-testing.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Consulting</h3><p>Technical consulting, architecture review, and quality engineering.</p></div><a class="btn-cyan" href="service-consulting.html">Explore</a></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">How the Services Work Together</h2><p>Many clients start with one service and add others: Consulting to define architecture, Product Development to build, Software Services to extend, and Testing to prove it works before launch.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Choose How You Engage</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Why KatMine</h2><ul><li>Passionate people</li><li>High quality standards</li><li>Project ownership</li><li>Shortest TAT</li><li>Delivery on budget and on time</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/service-product-development.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">From concept to a working product.</h1><p class="section-lead">KatMine delivers embedded product development, hardware design, PCB support, board bring-up, Embedded C/C++, RTOS and EVT/DVT engineering.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Overview: What We Do</h2><p>KatMine supports embedded product development across hardware and software engineering activities. We work with product requirements, system architecture, electronic hardware, firmware, and integration to help teams move from an initial design to a working product.</p><div class='grid grid-2'><div class='card'><h3>3.1 Embedded System Architecture</h3><p>We translate product requirements into a technical architecture that defines how hardware and software components work together.</p><ul><li>Analyze functional and technical product requirements</li><li>Identify system inputs, outputs, interfaces, and operating conditions</li><li>Define hardware and software responsibilities &amp; modular breakdown</li><li>Review memory, processing, timing, and resource constraints</li></ul><p><strong>Deliverables:</strong> System architecture document, hardware/software partitioning document, interface specifications, technical requirement breakdown, initial integration plan.</p></div><div class='card'><h3>3.2 Hardware Design &amp; Engineering</h3><p>We support electronic hardware development through design review, component selection, schematic activities, PCB layout support, and hardware integration.</p><ul><li>Review electronic design requirements &amp; component selection</li><li>Review circuit schematics, power supply, and signal interfaces</li><li>Support PCB layout reviews &amp; MCU/peripheral connections</li><li>Identify potential hardware integration issues early</li></ul><p><strong>Deliverables:</strong> Hardware design review report, schematic review observations, component &amp; interface documentation, PCB review feedback, hardware integration checklist.</p></div><div class='card'><h3>3.3 Board Bring-Up &amp; Hardware Integration</h3><p>Board bring-up verifies that newly manufactured hardware powers up and that its primary components and interfaces operate as expected.</p><ul><li>Perform initial power-on checks, power rails, and voltage levels</li><li>Check clock and reset signals &amp; validate MCU boot/startup behavior</li><li>Verify peripheral connectivity and communication interfaces</li><li>Support bootloader integration, low-level drivers, and debugging</li></ul><p><strong>Deliverables:</strong> Board bring-up report, power-on verification checklist, peripheral validation results, bootloader and driver integration notes, hardware issue records.</p></div><div class='card'><h3>3.4 Embedded Firmware &amp; 3.5 RTOS Development</h3><p>We develop modular embedded firmware for microcontroller-based products and real-time applications with predictable resource management.</p><ul><li>Embedded C/C++ application &amp; peripheral driver development (GPIO, UART, SPI, I2C)</li><li>Interrupt handling, event management, memory and resource management</li><li>RTOS task/thread design, priority configuration, and scheduling</li><li>Inter-task communication, synchronization, and timing verification</li></ul><p><strong>Deliverables:</strong> Embedded C/C++ source code, firmware module documentation, build instructions, interface documentation, firmware integration &amp; test reports.</p></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">3.6 EVT / DVT &amp; Product Verification</h2><p>Before production release, we support Engineering Validation Testing (EVT) and Design Validation Testing (DVT) to verify that hardware and firmware work reliably together.</p><ul><li>Hardware-firmware integration testing and functional verification against product requirements</li><li>Interface and communication validation &amp; fault/edge-case testing</li><li>Issue tracking, root-cause debugging, and sign-off checklist support</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">4. How We Work &amp; Client Inputs</h2><div class='grid grid-2'><div class='card'><h3>4-Step Engineering Workflow</h3><ol><li><strong>Understand:</strong> Product goals, requirements, hardware platform, and constraints.</li><li><strong>Plan:</strong> Architecture, milestones, deliverables, and verification criteria.</li><li><strong>Build:</strong> Hardware reviews, board bring-up, firmware, and RTOS integration.</li><li><strong>Verify:</strong> Integration testing, EVT/DVT support, and documented handover.</li></ol></div><div class='card'><h3>What We Need From You</h3><ul><li>Product requirements or functional specifications</li><li>Target MCU/hardware details or schematics (if available)</li><li>Interface and communication specifications</li><li>Target timeline and milestone expectations</li></ul></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Flexible Engineering Delivery Models</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Explore Related Services</h2><p><a href='service-software-services.html'>Software Services</a> &middot; <a href='service-testing.html'>Testing Services &amp; Solutions</a> &middot; <a href='service-consulting.html'>Engineering Consulting</a></p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/service-software-services.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Software built to last.</h1><p class="section-lead">KatMine provides embedded software development, Classic & Adaptive AUTOSAR, Embedded Linux BSP, UDS diagnostics, MISRA C, and engineering software tools.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Overview: What We Do</h2><p>KatMine develops embedded software, automotive software platforms, communication stacks, diagnostic modules, and supporting engineering software. We focus on clean, modular, standards-aligned code that integrates into your existing platform and toolchain.</p><div class='grid grid-2'><div class='card'><h3>Embedded Application &amp; Middleware</h3><ul><li>Embedded C/C++ application-layer and middleware development</li><li>Hardware abstraction layers (HAL) and peripheral driver integration</li><li>State machines, control logic, and modular software architecture</li></ul><p><strong>Deliverables:</strong> Modular source code, architecture &amp; interface documentation, build scripts.</p></div><div class='card'><h3>Classic &amp; Adaptive AUTOSAR</h3><ul><li>AUTOSAR BSW, MCAL, and RTE configuration and integration</li><li>SWC development, port/interface mapping, and ECU extract integration</li><li>Adaptive AUTOSAR service-oriented application support</li></ul><p><strong>Deliverables:</strong> Configured BSW/MCAL/RTE stacks, ARXML updates, integration &amp; verification notes.</p></div><div class='card'><h3>Embedded Linux &amp; BSP</h3><ul><li>Board Support Package (BSP) customization and board bring-up</li><li>Bootloader (U-Boot/UEFI), kernel configuration, and device drivers</li><li>Yocto / Buildroot image generation and root filesystem tuning</li></ul><p><strong>Deliverables:</strong> Customized BSP, kernel/driver patches, Yocto recipes, release notes.</p></div><div class='card'><h3>Diagnostics, Networks &amp; Quality</h3><ul><li>UDS (ISO 14229) diagnostic services, DTCs, and bootloader/flash support</li><li>CAN, CAN-FD, LIN, and Automotive Ethernet (SOME/IP) communication stacks</li><li>MISRA C static analysis, unit testing, and engineering workflow tools/dashboards</li></ul><p><strong>Deliverables:</strong> UDS diagnostic matrix, MISRA C static analysis report, unit test suite, handover docs.</p></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">How We Deliver &amp; Client Inputs</h2><div class='grid grid-2'><div class='card'><h3>4-Step Delivery Workflow</h3><ol><li><strong>Understand:</strong> Platform, toolchain, AUTOSAR/Linux version, and coding standards.</li><li><strong>Plan:</strong> Module breakdown, integration milestones, and static analysis gates.</li><li><strong>Build:</strong> Clean implementation, peer reviews, and unit testing.</li><li><strong>Verify:</strong> Target integration, MISRA/static checks, and documented handover.</li></ol></div><div class='card'><h3>What We Need From You</h3><ul><li>Target MCU/SoC, OS/AUTOSAR stack, and compiler/toolchain details</li><li>DBC/ARXML/ODX communication and diagnostic specifications</li><li>Coding guidelines (e.g., MISRA C) and repository access</li></ul></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Flexible Engineering Delivery Models</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Explore Related Services</h2><p><a href='service-product-development.html'>Product Development</a> &middot; <a href='service-testing.html'>Testing Services &amp; Solutions</a> &middot; <a href='service-consulting.html'>Engineering Consulting</a></p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/service-testing.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Find the problem before your customer does.</h1><p class="section-lead">KatMine delivers HIL, SIL, MIL testing, NI LabVIEW & VeriStand, dSPACE HIL automation, ATE test benches, and requirement traceability (RTM).</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Overview: What We Do</h2><p>KatMine provides end-to-end Verification &amp; Validation (V&amp;V) services and automated test solutions. We help engineering teams catch defects early in the lab, automate repetitive regression suites, and maintain auditable requirement traceability.</p><div class='grid grid-2'><div class='card'><h3>Test Planning &amp; System Validation</h3><ul><li>Requirements-based test planning and test case authoring</li><li>Functional, boundary, fault-injection, and regression testing</li><li>Defect reproduction, root-cause triage, and pass-fail reporting</li></ul><p><strong>Deliverables:</strong> Test plan, test case specifications, execution &amp; pass-fail reports.</p></div><div class='card'><h3>HIL / SIL / MIL Testing</h3><ul><li>Hardware-in-the-Loop (HIL) test bench setup and real-time simulation</li><li>Software-in-the-Loop (SIL) and Model-in-the-Loop (MIL) verification</li><li>Closed-loop ECU validation under normal and fault conditions</li></ul><p><strong>Deliverables:</strong> HIL/SIL/MIL test scripts, plant/environment configuration, test logs.</p></div><div class='card'><h3>Automated Test Equipment (ATE)</h3><ul><li>NI LabVIEW, NI VeriStand, and dSPACE automated test benches</li><li>Custom measurement, signal conditioning, and hardware-rig automation</li><li>Repeatable, unattended regression runs with automated report generation</li></ul><p><strong>Deliverables:</strong> LabVIEW/VeriStand/dSPACE automation suites, ATE operating procedures.</p></div><div class='card'><h3>Traceability &amp; Coverage</h3><ul><li>Bi-directional Requirement Traceability Matrix (RTM)</li><li>Requirement-to-test-case-to-result linkage for audit readiness</li><li>Automated regression harness integration into CI/CD pipelines</li></ul><p><strong>Deliverables:</strong> Requirement Traceability Matrix (RTM), coverage summary, regression harness.</p></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">How We Deliver &amp; Client Inputs</h2><div class='grid grid-2'><div class='card'><h3>4-Step V&amp;V Workflow</h3><ol><li><strong>Understand:</strong> System requirements, target hardware, and test environment.</li><li><strong>Plan:</strong> Test strategy, coverage targets, and automation architecture.</li><li><strong>Build:</strong> Test cases, HIL/ATE scripts, and regression harness.</li><li><strong>Verify:</strong> Execute suites, log defects, and deliver RTM sign-off.</li></ol></div><div class='card'><h3>What We Need From You</h3><ul><li>System/software requirements and interface specifications</li><li>Target ECU/hardware samples or simulation models</li><li>Preferred test tools (NI LabVIEW, VeriStand, dSPACE, or Python)</li></ul></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Flexible Engineering Delivery Models</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Explore Related Services</h2><p><a href='service-product-development.html'>Product Development</a> &middot; <a href='service-software-services.html'>Software Services</a> &middot; <a href='service-consulting.html'>Engineering Consulting</a></p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/service-consulting.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">An experienced second opinion, before small problems become big ones.</h1><p class="section-lead">KatMine offers embedded architecture audits, ISO 26262 & ASPICE gap analysis, CI/CD toolchain blueprints, and quality process improvement.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Overview: What We Do</h2><p>Sometimes you do not need more hands—you need a clearer view. KatMine's consulting engineers review your architecture, tools, and processes, then give you a practical, prioritized plan to improve quality, predictability, and delivery speed.</p><div class='grid grid-2'><div class='card'><h3>Architecture &amp; Risk Audits</h3><ul><li>Embedded system and software architecture review</li><li>Bottleneck, timing, memory, and technical-debt identification</li><li>Actionable refactoring and risk-mitigation recommendations</li></ul><p><strong>Deliverables:</strong> Architecture and bottleneck audit report with prioritized fixes.</p></div><div class='card'><h3>ISO 26262 &amp; ASPICE Gap Analysis</h3><ul><li>Process and work-product review against ISO 26262 and ASPICE</li><li>Traceability, verification, and documentation gap assessment</li><li>Practical remediation roadmap (certification remains with accredited assessors)</li></ul><p><strong>Deliverables:</strong> ISO 26262 / ASPICE gap-analysis matrix and remediation plan.</p></div><div class='card'><h3>Tool-Chain &amp; CI/CD Blueprints</h3><ul><li>Build, static analysis, unit test, and HIL release automation design</li><li>Git branching, code review, and quality-gate workflows</li><li>Tool selection and integration guidance for embedded teams</li></ul><p><strong>Deliverables:</strong> CI/CD and tool-chain blueprint with implementation steps.</p></div><div class='card'><h3>Quality &amp; Process Improvement</h3><ul><li>Review of development and V&amp;V workflows to reduce turnaround time</li><li>Standardizing checklists, reviews, and handover documentation</li><li>Phased improvement roadmap with clear milestones and effort</li></ul><p><strong>Deliverables:</strong> Phased improvement roadmap and engineering process checklists.</p></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">How We Deliver &amp; Client Inputs</h2><div class='grid grid-2'><div class='card'><h3>4-Step Consulting Workflow</h3><ol><li><strong>Understand:</strong> Stakeholder interviews, document review, and code/process inspection.</li><li><strong>Plan:</strong> Agree on audit scope, assessment criteria, and key questions.</li><li><strong>Build:</strong> Analyze findings, benchmark practices, and draft recommendations.</li><li><strong>Verify:</strong> Present findings, validate with your team, and finalize the roadmap.</li></ol></div><div class='card'><h3>What We Need From You</h3><ul><li>Current architecture diagrams, process docs, or sample repositories</li><li>Target standards or audit goals (e.g., ISO 26262, ASPICE)</li><li>Key pain points, bottlenecks, and timeline constraints</li></ul></div></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Flexible Engineering Delivery Models</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Explore Related Services</h2><p><a href='service-product-development.html'>Product Development</a> &middot; <a href='service-software-services.html'>Software Services</a> &middot; <a href='service-testing.html'>Testing Services &amp; Solutions</a></p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/industries.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Deep engineering for demanding industries.</h1><p class="section-lead">Deep engineering for demanding industries.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Four Industry Verticals</h2><div class="industry-grid"><article class="industry-card photo-card"><div><h3>Automotive</h3><p>Embedded software, telematics, infotainment, and automotive lighting systems.</p></div><a class="btn-cyan" href="industry-automotive.html">Explore</a></article><article class="industry-card photo-card"><div><h3>Aerospace</h3><p>High-reliability systems engineering, verification, and quality assurance.</p></div><a class="btn-cyan" href="industry-aerospace.html">Explore</a></article><article class="industry-card photo-card"><div><h3>Agriculture</h3><p>Connected machinery controls, embedded electronics, and field automation.</p></div><a class="btn-cyan" href="industry-agriculture.html">Explore</a></article><article class="industry-card photo-card"><div><h3>Medical</h3><p>Safe, quality-focused software and embedded engineering for medical systems.</p></div><a class="btn-cyan" href="industry-medical.html">Explore</a></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What We Bring to Every Industry</h2><ul><li>Engineers who understand the standards, not just the code</li><li>Traceability from requirement to test result</li><li>Lab-first engineering with real hardware</li><li>Clear documentation that supports your audits</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Services Across Industries</h2><div class="industry-grid"><article class="industry-card navy-solid"><div><h3>Product Development</h3><p>End-to-end embedded systems, hardware design, and product engineering.</p></div><a class="btn-cyan" href="service-product-development.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Software Services</h3><p>Application development, embedded software, and enterprise IT solutions.</p></div><a class="btn-cyan" href="service-software-services.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Testing Services and Solutions</h3><p>System testing, test automation, and product validation.</p></div><a class="btn-cyan" href="service-testing.html">Explore</a></article><article class="industry-card navy-solid"><div><h3>Consulting</h3><p>Technical consulting, architecture review, and quality engineering.</p></div><a class="btn-cyan" href="service-consulting.html">Explore</a></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/industry-automotive.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Engineering for the vehicles of today and tomorrow.</h1><p class="section-lead">Engineering for the vehicles of today and tomorrow.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What We Do</h2><ul><li><strong>Embedded Systems:</strong> ECU firmware, hardware design and board bring-up.</li><li><strong>Real-Time Controls:</strong> RTOS-based control software with documented timing budgets.</li><li><strong>Test and Validation:</strong> HIL / SIL / MIL testing, automated regression, requirement traceability.</li><li><strong>Software Platforms:</strong> Classic AUTOSAR (BSW, MCAL, RTE) and Embedded Linux BSP.</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Standards and Protocols</h2><ul><li>Safety: ISO 26262 (ASIL-A to ASIL-D considerations)</li><li>Process: ASPICE traceability</li><li>Diagnostics: UDS (ISO 14229)</li><li>Networks: CAN, CAN-FD, LIN, Automotive Ethernet (SOME/IP)</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/industry-aerospace.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Verification you can trace, for systems that cannot fail.</h1><p class="section-lead">Verification you can trace, for systems that cannot fail.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What We Do</h2><ul><li><strong>High-Reliability Systems Engineering:</strong> Requirements-driven design and review for avionics-related equipment.</li><li><strong>Verification Rigs:</strong> Test benches built around NI LabVIEW, VeriStand and dSPACE.</li><li><strong>HIL Automation:</strong> Automated test scripts and regression runs on real hardware.</li><li><strong>Traceability:</strong> Requirements linked to test cases and results in an RTM.</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Standards and Interfaces</h2><ul><li>DO-178C / DO-254 test considerations</li><li>Avionics buses: ARINC 429, MIL-STD-1553</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/industry-agriculture.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Rugged electronics for machines that work the land.</h1><p class="section-lead">Rugged electronics for machines that work the land.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What We Do</h2><ul><li><strong>Connected Machinery Controls:</strong> ECU firmware and control software for tractors, implements and off-highway equipment.</li><li><strong>Field Automation:</strong> Embedded software for precision-farming and automated machine functions.</li><li><strong>Telematics &amp; Connectivity:</strong> GNSS and telematics gateways.</li><li><strong>Test and Validation:</strong> Bench and HIL testing for rugged ECUs.</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Standards and Protocols</h2><ul><li>ISOBUS (ISO 11783)</li><li>SAE J1939</li><li>GNSS &amp; Telematics</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/industry-medical.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Careful engineering for devices people depend on.</h1><p class="section-lead">Careful engineering for devices people depend on.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What We Do</h2><ul><li><strong>Embedded Firmware:</strong> Safe, well-structured firmware for medical and healthcare devices.</li><li><strong>Firmware Verification:</strong> Test planning, execution and automation against requirements.</li><li><strong>Traceability:</strong> Requirements linked to design, tests and results in an RTM.</li><li><strong>Documentation Support:</strong> Supporting records for risk management and quality systems.</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Standards We Work Around</h2><ul><li>ISO 13485 quality management system documentation support</li><li>ISO 14971 risk management documentation support</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/delivery-models.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Work with us the way that suits your project.</h1><p class="section-lead">Work with us the way that suits your project.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Three Engagement Models</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">What Stays the Same in Every Model</h2><ul><li>Passionate people</li><li>High quality standards</li><li>Project ownership</li><li>Shortest TAT</li><li>Delivery on budget and on time</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/talent.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Extend your engineering team with KatMine technical professionals.</h1><p class="section-lead">Extend your engineering team with KatMine technical professionals.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Technical Staffing Capabilities</h2><p>KatMine helps engineering organizations scale their capacity with embedded software, hardware, and verification specialists.</p><ul><li><strong>Embedded Software:</strong> Embedded C/C++, RTOS, Embedded Linux, Classic AUTOSAR</li><li><strong>Hardware &amp; Bring-Up:</strong> Schematic review, PCB engineering support, board bring-up</li><li><strong>Testing &amp; V&amp;V:</strong> HIL/SIL testing, NI LabVIEW, NI VeriStand, dSPACE</li></ul></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Engagement &amp; Onboarding</h2><div class="industry-grid"><article class="card-surface"><h3>Staff augmentation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Offshore development support</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article><article class="card-surface"><h3>Automation</h3><p>Delivered with quality focus, project ownership, and shortest TAT.</p></article></div></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Connect with KatMine</h2><p>Phone: <strong>+91 8793065521</strong> &bull; Email: <a href="mailto:info@katmine.com">info@katmine.com</a></p><p style="margin-top:16px;"><a class="btn-primary-navy" href="contact.html">Contact Us</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/privacy.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Your privacy matters to us.</h1><p class="section-lead">Your privacy matters to us. DPDP Act 2023 Privacy Policy for Katmine Technology Pvt. Ltd..</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Data Collected &amp; Retention</h2><p>Katmine Technology Pvt. Ltd. (CIN: U72200PN2022PTC208931, SN. 44/4/2, Aswad Park, Flat No. 2, Datta Nagar, Ambegaon BK., Pune, Maharashtra 411046) collects contact enquiries (24 months retention), job applications (12 months retention), and consent records (3 years retention) under India's DPDP Act, 2023. We do not sell personal data.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Your Rights &amp; Grievance Officer</h2><p>You may request access, correction, erasure, or withdraw consent by writing to <strong>info@katmine.com</strong> (Pawar Heights, Office No 7, CTS No 791, Bhandarkar Road, Shivajinagar, Pune 411004, India).</p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/terms.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Terms of Service</h1><p class="section-lead">Terms of Service for Katmine Technology Pvt. Ltd..</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Website Use &amp; Governing Law</h2><p>Governed by the laws of India. Katmine Technology Pvt. Ltd., SN. 44/4/2, Aswad Park, Flat No. 2, Datta Nagar, Ambegaon BK., Pune, Maharashtra 411046. Contact: info@katmine.com.</p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/404.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">404 — Page Not Found</h1><p class="section-lead">The requested page could not be found.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Navigation</h2><p><a class="btn-primary-navy" href="../index.html">Return Home</a> <a class="btn-cyan" href="services.html">Explore Services</a></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/styleguide.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">Design System Styleguide</h1><p class="section-lead">KatMine Design System tokens and components.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">Buttons &amp; Tokens</h2><p><span class="btn-primary-navy">Primary Navy</span> <span class="btn-cyan">Cyan CTA</span></p></div></section>
+
+</div>
+<div class="single-page-view" data-page="pages/sitemap.html" style="display:none;">
+  <section class="hero-section" style="padding: 56px 0;"><div class="container"><h1 class="section-heading">HTML Sitemap</h1><p class="section-lead">All 22 pages of the KatMine website.</p></div></section>
+    <section class="section"><div class="container"><h2 class="section-heading">All 22 Pages</h2><p>Complete directory of Katmine Technology Pvt. Ltd. pages.</p></div></section>
+
+</div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="pages/company.html">Company</a></li>
+            <li><a href="pages/team.html">Team</a></li>
+            <li><a href="pages/career.html">Career</a></li>
+            <li><a href="pages/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="pages/services.html">Services Overview</a></li>
+            <li><a href="pages/service-product-development.html">Product Development</a></li>
+            <li><a href="pages/service-software-services.html">Software Services</a></li>
+            <li><a href="pages/service-testing.html">Testing Services</a></li>
+            <li><a href="pages/service-consulting.html">Consulting</a></li>
+            <li><a href="pages/delivery-models.html">Delivery Models</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <ul class="footer-links">
+            <li><a href="pages/industries.html">Industries Overview</a></li>
+            <li><a href="pages/industry-automotive.html">Automotive</a></li>
+            <li><a href="pages/industry-aerospace.html">Aerospace</a></li>
+            <li><a href="pages/industry-agriculture.html">Agriculture</a></li>
+            <li><a href="pages/industry-medical.html">Medical</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Offices &amp; Legal</h4>
+          <ul class="footer-links">
+            <li>Pune: Pawar Heights, Office No 7, CTS No 791, Bhandarkar Road, Shivajinagar, Pune 411004, India</li>
+            <li>Bangalore: #37, 3rd Main, JC Industrial Estate, Yelchenahalli, Kanakpura Road, Bengaluru 560062, India</li>
+            <li>CIN: U72200PN2022PTC208931</li>
+            <li><a href="pages/privacy.html">Privacy Policy (DPDP)</a></li>
+            <li><a href="pages/terms.html">Terms of Service</a></li>
+            <li><a href="pages/sitemap.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <a href="index.html" class="brand-logo" style="color: #ffffff;">
+          <img src="assets/m.png" alt="KatMine Logo" />
+          <span>KATMINE</span>
+        </a>
+        <div class="footer-legal">
+          <a href="https://www.linkedin.com/company/katmine-technology-pvt-ltd/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="tel:+918793065521">+91 8793065521</a>
+          <a href="mailto:info@katmine.com">info@katmine.com</a>
+        </div>
+        <div>&copy; 2026 Katmine Technology Pvt. Ltd. CIN: U72200PN2022PTC208931</div>
+      </div>
+    </div>
+  </footer>
+  <script>
+function showSinglePage(rel) {
+  document.querySelectorAll('.single-page-view').forEach(el => {
+    el.style.display = el.getAttribute('data-page') === rel ? 'block' : 'none';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+/* Katmine Shared Component Helpers */
+(function () {
+  function initKatmineComponents() {
+    const navItems = document.querySelectorAll(".nav-item");
+    navItems.forEach((item) => {
+      const trigger = item.querySelector(".nav-trigger");
+      if (!trigger) return;
+      trigger.addEventListener("click", () => {
+        item.classList.toggle("open");
+      });
+    });
+
+    // Accessible Mobile Hamburger Navigation
+    const header = document.querySelector("header, .site-header");
+    const nav = header ? header.querySelector("nav, .main-nav, .nav-links") : null;
+    if (header && nav && !header.querySelector(".mobile-menu-toggle")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mobile-menu-toggle";
+      btn.setAttribute("aria-label", "Toggle navigation menu");
+      btn.setAttribute("aria-expanded", "false");
+      btn.innerHTML = "<span></span><span></span><span></span>";
+      header.appendChild(btn);
+
+      const closeMenu = () => {
+        header.classList.remove("nav-open");
+        btn.setAttribute("aria-expanded", "false");
+      };
+
+      btn.addEventListener("click", () => {
+        const isOpen = header.classList.toggle("nav-open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      nav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && header.classList.contains("nav-open")) {
+          closeMenu();
+          btn.focus();
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initKatmineComponents);
+  } else {
+    initKatmineComponents();
+  }
+})();
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Interactive Industry Tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach((b) => b.classList.remove("active"));
+      tabPanels.forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(target)?.classList.add("active");
+    });
+  });
+
+  // 2. Illustrative CAN-FD 5.0 Mbps Telemetry HUD
+  const busLoadEl = document.getElementById("hud-bus-load");
+  const frameEl = document.getElementById("hud-frame-log");
+  if (busLoadEl && frameEl) {
+    const frames = [
+      "ID 0x1A4 [8] 0F A2 4C 00 1B 88 E1 02 | CRC OK",
+      "ID 0x2C8 [8] 7E 11 04 9A 00 3F 12 8C | CRC OK",
+      "ID 0x3F0 [8] 22 00 D4 55 90 01 4A 7B | CRC OK"
+    ];
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % frames.length;
+      const load = (42 + (idx * 3.1)).toFixed(1);
+      busLoadEl.textContent = `${load}%`;
+      frameEl.textContent = frames[idx];
+    }, 2000);
+  }
+
+  // 3. Contact & Career Form Submission Handler
+  const bindFormHandler = (formEl, endpoint, successText) => {
+    if (!formEl) return;
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!formEl.checkValidity()) {
+        formEl.reportValidity();
+        return;
+      }
+      const submitBtn = formEl.querySelector('button[type="submit"], input[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : "";
+      let statusEl = formEl.querySelector(".form-status-msg");
+      if (!statusEl) {
+        statusEl = document.createElement("div");
+        statusEl.className = "form-status-msg";
+        statusEl.setAttribute("role", "status");
+        statusEl.style.marginTop = "12px";
+        statusEl.style.fontWeight = "500";
+        formEl.appendChild(statusEl);
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+      }
+      statusEl.textContent = "";
+      try {
+        const payload = Object.fromEntries(new FormData(formEl).entries());
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== "ok") {
+          throw new Error(data.message || "Submission failed");
+        }
+        statusEl.style.color = "#15803d";
+        statusEl.textContent = successText;
+        formEl.reset();
+      } catch (err) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = `Unable to submit: ${err.message}`;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  };
+
+  bindFormHandler(
+    document.getElementById("katmine-contact-form"),
+    "/api/contact",
+    "Thank you. Your inquiry has been received and recorded."
+  );
+  bindFormHandler(
+    document.getElementById("katmine-career-form") || document.querySelector(".career-form"),
+    "/api/apply",
+    "Thank you. Your application has been received."
+  );
+});
+
+
+  </script>
+</body>
+</html>

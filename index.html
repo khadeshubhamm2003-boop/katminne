@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KatMine Technology | Embedded, Software &amp; V&amp;V Engineering</title>
+    <meta
+      name="description"
+      content="KatMine Technology Pvt. Ltd. delivers embedded product development, AUTOSAR and Embedded Linux software, HIL/SIL/MIL validation, and engineering consulting."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KatMine Technology Pvt. Ltd." />
+    <meta
+      property="og:title"
+      content="KatMine Technology | Embedded, Software &amp; V&amp;V Engineering"
+    />
+    <meta
+      property="og:description"
+      content="Your Technology Partner for embedded systems, hardware design, automotive software, and automated verification and validation."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="KatMine Technology | Embedded, Software &amp; V&amp;V Engineering"
+    />
+    <meta
+      name="twitter:description"
+      content="Embedded engineering, automotive software platforms, and HIL/SIL/MIL testing services from Pune and Bengaluru."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var STORAGE_KEY = 'katmine-theme-preference';
+          var saved = localStorage.getItem(STORAGE_KEY);
+          var mode = saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(resolved);
+          root.setAttribute('data-theme-mode', mode);
+          root.setAttribute('data-theme-resolved', resolved);
+          root.style.colorScheme = resolved;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Katmine Technology Pvt. Ltd.",
+        "alternateName": "KatMine",
+        "description": "Engineering services and consulting in embedded systems, test and validation, application development, and IT solutions.",
+        "telephone": "+91 8793065521",
+        "email": "info@katmine.com",
+        "foundingDate": "2022-02-25",
+        "sameAs": [
+          "https://www.linkedin.com/company/katmine-technology-pvt-ltd/"
+        ],
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "Pawar Heights, Office No 7, CTS No 791, Bhandarkar Road, Shivajinagar",
+            "addressLocality": "Pune",
+            "addressRegion": "Maharashtra",
+            "postalCode": "411004",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "#37, 3rd Main, JC Industrial Estate, Yelchenahalli, Kanakpura Road",
+            "addressLocality": "Bengaluru",
+            "addressRegion": "Karnataka",
+            "postalCode": "560062",
+            "addressCountry": "IN"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

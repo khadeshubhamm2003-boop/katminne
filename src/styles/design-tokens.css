@@ -1,0 +1,54 @@
+/* ==========================================================================
+   KatMine Design System — Centralized Design Tokens
+   Exact alignment with KatMine Design System Spec
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --km-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --km-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --km-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --km-text-display: clamp(2.35rem, 4.4vw, 3.625rem); /* 58px desktop max */
+  --km-text-hero: clamp(2.25rem, 4.2vw, 3.625rem);
+  --km-text-h1: clamp(2rem, 3.4vw, 2.75rem);
+  --km-text-h2: clamp(1.75rem, 2.8vw, 2.5rem); /* 40px desktop max */
+  --km-text-h3: 1.375rem; /* 22px */
+  --km-text-body: 1.0625rem; /* 17px */
+  --km-text-sm: 0.9375rem; /* 15px */
+  --km-text-label: 0.8125rem; /* 13px */
+
+  /* Spacing Scale (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96) */
+  --km-space-4: 0.25rem;
+  --km-space-8: 0.5rem;
+  --km-space-12: 0.75rem;
+  --km-space-16: 1rem;
+  --km-space-24: 1.5rem;
+  --km-space-32: 2rem;
+  --km-space-48: 3rem;
+  --km-space-64: 4rem;
+  --km-space-96: 6rem;
+
+  /* Container & Layout */
+  --km-container-max: 1240px;
+  --km-gutter: 32px;
+  --km-header-height: 72px;
+
+  /* Radii */
+  --km-radius-btn: 8px;
+  --km-radius-control: 10px;
+  --km-radius-card: 18px;
+  --km-radius-chip: 999px;
+
+  /* Motion & Timing Tokens */
+  --km-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --km-duration-instant: 100ms;
+  --km-duration-fast: 150ms;
+  --km-duration-normal: 250ms;
+  --km-duration-base: 250ms;
+  --km-duration-moderate: 350ms;
+  --km-duration-slow: 500ms;
+  --km-duration-cinematic: 800ms;
+  --km-duration-ambient: 16s;
+}
